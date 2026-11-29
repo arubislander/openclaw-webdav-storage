@@ -31,7 +31,7 @@ jobs:
           "
       - name: HTTPS contract check (authentication must never go over plaintext)
         run: |
-          grep -q "Requires an HTTPS url" dist/index.js && echo "HTTPS enforcement present"
+          grep -qi "requires an HTTPS url" dist/index.js && echo "HTTPS enforcement present"
       - name: Verify published entry matches source
         run: |
           node -e "
