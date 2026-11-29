@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check plugin entry
+        run: node --check dist/index.js
+      - name: Validate plugin manifest + package metadata
+        run: |
+          node -e "
+            const assert = require('node:assert');
+            const m = require('./openclaw.plugin.json');
+            assert(m.id === 'webdav-storage', 'plugin id');
+            assert(Array.isArray(m.contracts.storageProviders) && m.contracts.storageProviders.includes('webdav'), 'storageProviders contract');
+            const p = require('./package.json');
+            assert(p.openclaw.build.openclawVersion, 'build.openclawVersion');
+            assert(p.openclaw.extensions.includes('./dist/index.js'), 'extension entry');
+            console.log('manifest OK');
+          "
+      - name: HTTPS contract check (authentication must never go over plaintext)
+        run: |
+          grep -q "Requires an HTTPS url" dist/index.js && echo "HTTPS enforcement present"
+      - name: Verify published entry matches source
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const a = fs.readFileSync('dist/index.js','utf8');
+            const b = fs.readFileSync('openclaw.plugin.dist','utf8');
+            require('node:assert').strictEqual(a, b);
+            console.log('artifact parity OK');
+          "

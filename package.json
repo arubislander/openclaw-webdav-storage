@@ -1,6 +1,6 @@
 {
   "name": "openclaw-webdav-storage",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "WebDAV storage provider for OpenClaw storage locations (Nextcloud or any DAV server).",
   "type": "module",
   "main": "dist/index.js",

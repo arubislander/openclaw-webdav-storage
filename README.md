@@ -1,5 +1,6 @@
 # OpenClaw WebDAV Storage Provider
 
+[![CI](https://github.com/arubislander/openclaw-webdav-storage/actions/workflows/ci.yml/badge.svg)](https://github.com/arubislander/openclaw-webdav-storage/actions/workflows/ci.yml)
 [![ClawHub](https://img.shields.io/badge/ClawHub-openclaw--webdav--storage-orange)](https://clawhub.ai/package/openclaw-webdav-storage)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-2026.11.12+-blueviolet)](https://docs.openclaw.ai)
