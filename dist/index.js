@@ -25,6 +25,9 @@ function parseSettings(raw) {
   const user = raw.username ?? raw.user ?? "";
   if (user && !raw.password) throw new Error(`WebDAV settings.password (SecretRef) is required when username is set.`);
   if (!user && raw.password) throw new Error(`WebDAV settings.username is required when password is set.`);
+  if (user && !/^https:/.test(raw.url)) {
+    throw new Error(`Authenticated WebDAV requires an HTTPS url; plaintext HTTP would send credentials unencrypted. Unauthenticated (no username/password) plain http is still allowed for local servers.`);
+  }
   const prefix = raw.prefix ?? "";
   if (prefix) validateKey(prefix);
   return { base, user, password: raw.password ?? undefined, prefix: prefix ? `${prefix}/` : "" };
