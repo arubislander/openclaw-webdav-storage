@@ -1,0 +1,31 @@
+{
+  "name": "openclaw-webdav-storage",
+  "version": "1.0.0",
+  "description": "WebDAV storage provider for OpenClaw storage locations (Nextcloud or any DAV server).",
+  "type": "module",
+  "main": "dist/index.js",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "storage",
+    "webdav",
+    "nextcloud"
+  ],
+  "license": "MIT",
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.10"
+    },
+    "build": {
+      "openclawVersion": "2026.11.12"
+    }
+  },
+  "files": [
+    "dist/**",
+    "openclaw.plugin.json",
+    "README.md"
+  ]
+}

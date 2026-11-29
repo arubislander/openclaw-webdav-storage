@@ -1,0 +1,17 @@
+{
+  "id": "webdav-storage",
+  "name": "WebDAV Storage",
+  "description": "WebDAV storage provider for named OpenClaw storage locations (Nextcloud or any DAV server).",
+  "categories": ["infrastructure"],
+  "activation": {
+    "onStartup": false
+  },
+  "contracts": {
+    "storageProviders": ["webdav"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
